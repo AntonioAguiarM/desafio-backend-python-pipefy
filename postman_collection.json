@@ -1,0 +1,58 @@
+{
+  "info": {
+    "name": "Mundo Invest - Pipefy Integration",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "POST /clientes - Criar cliente",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:8000/clientes",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["clientes"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente_nome\": \"João Silva\",\n  \"cliente_email\": \"joao.silva@example.com\",\n  \"tipo_solicitacao\": \"Atualização cadastral\",\n  \"valor_patrimonio\": 250000\n}"
+        }
+      }
+    },
+    {
+      "name": "POST /webhooks/pipefy/card-updated - Webhook (alta)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": {
+          "raw": "http://localhost:8000/webhooks/pipefy/card-updated",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["webhooks", "pipefy", "card-updated"]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"event_id\": \"evt_123\",\n  \"card_id\": \"card_456\",\n  \"cliente_email\": \"joao.silva@example.com\",\n  \"timestamp\": \"2026-05-18T12:00:00Z\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET /health - Health check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health"]
+        }
+      }
+    }
+  ]
+}

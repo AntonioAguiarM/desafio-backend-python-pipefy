@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: mundoinvest-db
+    environment:
+      POSTGRES_USER: mundoinvest
+      POSTGRES_PASSWORD: mundoinvest
+      POSTGRES_DB: mundoinvest
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mundoinvest -d mundoinvest"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    container_name: mundoinvest-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://mundoinvest:mundoinvest@db:5432/mundoinvest
+      PIPEFY_API_URL: https://api.pipefy.com/graphql
+      PIPEFY_API_TOKEN: fake-token-for-simulation
+      PIPEFY_PIPE_ID: "123456789"
+      PIPEFY_DRY_RUN: "true"
+    ports:
+      - "8000:8000"
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+
+volumes:
+  postgres_data:
